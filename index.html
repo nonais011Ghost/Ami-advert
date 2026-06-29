@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Amicable Stewards Tutorials</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;900&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:    #0d2b55;
+      --orange:  #e8820c;
+      --gold:    #f5a623;
+      --red:     #c0392b;
+      --white:   #ffffff;
+      --offwhite:#f2f4f8;
+      --text:    #1a1a2e;
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: var(--offwhite);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+    }
+
+    .card {
+      max-width: 640px;
+      width: 100%;
+      background: var(--white);
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(13,43,85,0.18);
+    }
+
+    /* ── HERO ── */
+    .hero {
+      background: linear-gradient(135deg, var(--navy) 0%, #1a4480 100%);
+      padding: 40px 36px 32px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -60px; right: -60px;
+      width: 220px; height: 220px;
+      background: rgba(232,130,12,0.12);
+      border-radius: 50%;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -40px; left: -40px;
+      width: 160px; height: 160px;
+      background: rgba(245,166,35,0.08);
+      border-radius: 50%;
+    }
+
+    .logo-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+    .logo-icon {
+      width: 44px; height: 44px;
+      background: var(--orange);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 22px;
+    }
+    .logo-text { color: var(--white); font-weight: 900; font-size: 1rem; line-height: 1.2; }
+    .logo-text span { color: var(--gold); display: block; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
+
+    .hero-eyebrow {
+      color: var(--gold);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .hero-headline {
+      font-family: 'Playfair Display', serif;
+      color: var(--white);
+      font-size: clamp(1.7rem, 5vw, 2.4rem);
+      line-height: 1.18;
+      margin-bottom: 6px;
+    }
+    .hero-headline em {
+      font-style: normal;
+      color: var(--orange);
+    }
+    .hero-sub {
+      color: rgba(255,255,255,0.7);
+      font-size: 0.92rem;
+      margin-bottom: 22px;
+      line-height: 1.5;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .badge {
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.22);
+      color: var(--white);
+      border-radius: 20px;
+      padding: 5px 14px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      backdrop-filter: blur(4px);
+    }
+    .badge.highlight { background: var(--orange); border-color: var(--orange); }
+
+    /* ── WHY SECTION ── */
+    .section { padding: 30px 36px; }
+    .section-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin-bottom: 14px;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.35rem;
+      color: var(--navy);
+      margin-bottom: 20px;
+      line-height: 1.3;
+    }
+
+    .pillars { display: flex; flex-direction: column; gap: 14px; }
+    .pillar {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      background: var(--offwhite);
+      border-radius: 14px;
+      padding: 16px;
+      border-left: 4px solid var(--orange);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .pillar:hover { transform: translateX(4px); box-shadow: 0 4px 18px rgba(13,43,85,0.1); }
+    .pillar-icon {
+      font-size: 1.5rem;
+      min-width: 36px;
+      height: 36px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .pillar-body { flex: 1; }
+    .pillar-title { font-weight: 900; font-size: 0.9rem; color: var(--navy); margin-bottom: 3px; }
+    .pillar-desc { font-size: 0.82rem; color: #555; line-height: 1.45; }
+
+    /* ── PRICING ── */
+    .pricing-section {
+      background: linear-gradient(135deg, var(--navy) 0%, #1a4480 100%);
+      padding: 30px 36px;
+    }
+    .pricing-section .section-label { color: var(--gold); }
+    .pricing-section .section-title { color: var(--white); }
+
+    .price-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .price-card {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 14px;
+      padding: 18px 16px;
+      text-align: center;
+      backdrop-filter: blur(6px);
+    }
+    .price-amount {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 900;
+      color: var(--gold);
+      line-height: 1;
+    }
+    .price-amount sup { font-size: 1rem; vertical-align: super; }
+    .price-label {
+      color: rgba(255,255,255,0.8);
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-top: 5px;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+    }
+
+    .deal-banner {
+      background: linear-gradient(90deg, var(--orange), var(--gold));
+      border-radius: 14px;
+      padding: 18px 20px;
+    }
+    .deal-top {
+      font-size: 0.75rem;
+      font-weight: 900;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+    .deal-main {
+      color: var(--white);
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+    .deal-main strong { font-size: 1.4rem; }
+    .deal-sub {
+      color: rgba(255,255,255,0.85);
+      font-size: 0.78rem;
+      margin-top: 5px;
+      font-weight: 600;
+    }
+
+    /* ── SCHEDULE ── */
+    .schedule-section { padding: 28px 36px; }
+    .schedule-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .sched-card {
+      border: 2px solid var(--offwhite);
+      border-radius: 14px;
+      padding: 16px;
+      transition: border-color 0.2s;
+    }
+    .sched-card:hover { border-color: var(--orange); }
+    .sched-icon { font-size: 1.4rem; margin-bottom: 6px; }
+    .sched-type { font-weight: 900; font-size: 0.85rem; color: var(--navy); margin-bottom: 2px; }
+    .sched-time { font-size: 1rem; font-weight: 700; color: var(--orange); }
+    .sched-note { font-size: 0.74rem; color: #777; margin-top: 3px; }
+
+    /* ── CTA ── */
+    .cta-section {
+      background: var(--red);
+      padding: 28px 36px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .cta-left {}
+    .cta-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.7);
+      margin-bottom: 4px;
+    }
+    .cta-number {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.7rem;
+      font-weight: 900;
+      color: var(--white);
+      line-height: 1;
+    }
+    .cta-right {}
+    .cta-address {
+      text-align: right;
+      color: rgba(255,255,255,0.85);
+      font-size: 0.82rem;
+      line-height: 1.5;
+    }
+    .cta-address strong { color: var(--white); font-size: 0.9rem; }
+
+    .cta-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--white);
+      color: var(--red);
+      font-weight: 900;
+      font-size: 0.88rem;
+      padding: 12px 22px;
+      border-radius: 30px;
+      text-decoration: none;
+      margin-top: 10px;
+      transition: transform 0.2s, box-shadow 0.2s;
+      white-space: nowrap;
+    }
+    .cta-btn:hover { transform: scale(1.04); box-shadow: 0 6px 20px rgba(0,0,0,0.2); }
+    .cta-btn.whatsapp {
+      background: #25D366;
+      color: var(--white);
+      margin-left: 8px;
+    }
+    .cta-btn.whatsapp:hover { box-shadow: 0 6px 20px rgba(37,211,102,0.4); }
+    .cta-btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+
+    @media (max-width: 480px) {
+      .section, .pricing-section, .schedule-section, .hero { padding-left: 22px; padding-right: 22px; }
+      .price-cards, .schedule-grid { grid-template-columns: 1fr; }
+      .cta-section { flex-direction: column; text-align: center; }
+      .cta-address { text-align: center; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .pillar, .sched-card, .cta-btn { transition: none; }
+    }
+  </style>
+</head>
+<body>
+<div class="card">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="logo-row">
+      <div class="logo-icon">✏️</div>
+      <div class="logo-text">
+        Amicable Stewards
+        <span>Tutorials</span>
+      </div>
+    </div>
+    <div class="hero-eyebrow">Botswana's trusted tutoring centre</div>
+    <h1 class="hero-headline">
+      Your child deserves<br/>
+      <em>results, not excuses.</em>
+    </h1>
+    <p class="hero-sub">Expert-guided exam preparation that actually works — for every level, every subject.</p>
+    <div class="badge-row">
+      <span class="badge highlight">PSLE</span>
+      <span class="badge">JC</span>
+      <span class="badge">BGCSE</span>
+      <span class="badge">IGCSE</span>
+    </div>
+  </div>
+
+  <!-- WHY US -->
+  <div class="section">
+    <div class="section-label">Why parents choose us</div>
+    <div class="section-title">We don't just teach — we build confident learners.</div>
+    <div class="pillars">
+      <div class="pillar">
+        <div class="pillar-icon">🎯</div>
+        <div class="pillar-body">
+          <div class="pillar-title">Structured Exam Preparation</div>
+          <div class="pillar-desc">We combine content mastery, exam technique, and time management so your child walks in ready — not nervous.</div>
+        </div>
+      </div>
+      <div class="pillar">
+        <div class="pillar-icon">🔍</div>
+        <div class="pillar-body">
+          <div class="pillar-title">Personalised Support</div>
+          <div class="pillar-desc">We identify exactly where each student struggles and build a step-by-step path to improvement — no one gets left behind.</div>
+        </div>
+      </div>
+      <div class="pillar">
+        <div class="pillar-icon">💬</div>
+        <div class="pillar-body">
+          <div class="pillar-title">One-on-One Mentorship</div>
+          <div class="pillar-desc">Beyond academics — we offer personal guidance and mental support to help students believe in themselves again.</div>
+        </div>
+      </div>
+      <div class="pillar">
+        <div class="pillar-icon">🏆</div>
+        <div class="pillar-body">
+          <div class="pillar-title">Proven Track Record</div>
+          <div class="pillar-desc">Year after year, our students achieve exceptional results. Our reputation speaks louder than any promise.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRICING -->
+  <div class="pricing-section">
+    <div class="section-label">Clear, simple pricing</div>
+    <div class="section-title">Invest in your child's future — affordably.</div>
+    <div class="price-cards">
+      <div class="price-card">
+        <div class="price-amount"><sup>P</sup>200</div>
+        <div class="price-label">Registration Fee</div>
+      </div>
+      <div class="price-card">
+        <div class="price-amount"><sup>P</sup>300</div>
+        <div class="price-label">Per Subject</div>
+      </div>
+    </div>
+    <div class="deal-banner">
+      <div class="deal-top">🔥 Full-Time Bundle — First 15 Students Only</div>
+      <div class="deal-main">Maths + English + Double Sciences<br/><strong>P750</strong> — save P450!</div>
+      <div class="deal-sub">⚡ Limited spots. Once they're gone, they're gone.</div>
+    </div>
+  </div>
+
+  <!-- SCHEDULE -->
+  <div class="schedule-section">
+    <div class="section-label">Class schedule</div>
+    <div class="section-title" style="font-family:'Nunito',sans-serif; font-size:1rem; color:#333; font-weight:700; margin-bottom:14px;">Pick the timetable that fits your life.</div>
+    <div class="schedule-grid">
+      <div class="sched-card">
+        <div class="sched-icon">☀️</div>
+        <div class="sched-type">Full Time</div>
+        <div class="sched-time">08:30 – 15:30</div>
+        <div class="sched-note">Ideal for focused daily learning</div>
+      </div>
+      <div class="sched-card">
+        <div class="sched-icon">🌙</div>
+        <div class="sched-type">Part Time</div>
+        <div class="sched-time">17:00 – 19:00</div>
+        <div class="sched-note">Perfect after school hours</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <div class="cta-section">
+    <div class="cta-left">
+      <div class="cta-label">📞 Register Now</div>
+      <div class="cta-number">+267 75 449 944</div>
+      <div class="cta-btns">
+        <a class="cta-btn" href="tel:+26775449944">
+          📲 Call Us
+        </a>
+        <a class="cta-btn whatsapp" href="https://wa.me/26775449944?text=Hello%2C%20I%20would%20like%20to%20enquire%20about%20enrolling%20at%20Amicable%20Stewards%20Tutorials." target="_blank">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16" style="flex-shrink:0;">
+            <path d="M13.601 2.326A7.85 7.85 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.9 7.9 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.9 7.9 0 0 0 13.6 2.326zM7.994 14.521a6.6 6.6 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.56 6.56 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592m3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.73.73 0 0 0-.529.247c-.182.198-.691.677-.691 1.654s.71 1.916.81 2.049c.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232"/>
+          </svg>
+          WhatsApp Us
+        </a>
+      </div>
+    </div>
+    <div class="cta-right">
+      <div class="cta-address">
+        <strong>📍 Gaborone Mainmall</strong><br/>
+        Above Notwane Pharmacy<br/>
+        Office 202
+      </div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
